@@ -1,0 +1,13 @@
+第 22 题 · 江岸印作 ｜ 老街文创图案设计助手
+设计师输入「黎黄陂路」并选江水蓝，顾客混搭明信片 11、帆布袋印区 22 和冰箱贴 33，印厂查看局部、复核九件、确认锁版，再刷新取回三件打样包。
+
+素材为操作实录.mp4，1280 × 720，H.264 yuv420p，24 fps，56.375 秒，无音轨。record09.cjs 在隔离 SQLite 与本机 Edge 的三个独立配置中分别注册并登录，授权码签发在录制前完成。画面连续采集 529 帧，按采集时刻编码，圆环跟随真实浏览器指针，切换的是三个已登录会话。无外发、无 Git 操作。录制核对.json 保存时间点与下载比对结果。
+
+00–06 秒　studio.html 的制稿表单触发 studio.js 的 design.onsubmit 和 forms.js 的 specErrors。POST /new 进入 app.py 的 api、job，validation.py 的 design 检查毫米参数，drawing.py 的 render 绘九件。jobs 存配方，requests 去重，原图与来源表在批次目录落盘。
+06–20 秒　studio.js 的 renderGallery、filter 切换产品，act('send') 调用 POST /act。workflow.py 的 recipients 在同一事务校验并消费 invitations，publish、emit 创建 editions、events、inbox。顾客与印厂的接收码由 POST /invite 签发，录制期间仅显示掩码。
+20–32 秒　顾客端 studio.js 的 watch 轮询 GET /pulse，update 读取 GET /state，choose、act('pick') 保存三件编号。app.py 的 action 校验本版每件选款后才允许指定印厂查看。
+32–42 秒　studio.js 的 inspect、drawing 切换裁切线与按尺成品，forms.js 的 bindDrawing、locate 按净裁左上角定位。GET /detail 在 app.py 读取原始 PNG 指定 8 × 8 mm 区域。带入意见后提交修改或退回会写入 marks，本段直接校样。
+42–50 秒　act('check') 和 act('approve') 经 POST /act 调用 action、preflight，逐件核查尺寸、出血、安全区、AI 声明及摘要，写回 editions.report 和 status。
+50–56 秒　刷新后通过 workflow.py 的 state 再读当前版本，downloadFile 经 GET /file 进入 app.py 的 fetch_file、approved_zip。数据库由 core.py 的 db 打开，workflow.py 建表，accounts 与 logins 维护独立身份。
+
+本段实测 V1 状态 approved，4 条事件，复核 9 件。实际下载校样单的三件编号与 SQLite 记录一致，包内三个 PNG 均存在。FFmpeg 完整解码无错，Edge 播放并跳转至 36 秒后正常继续。三版退改、来源表及像素独立复验另见 09-独立工程验收.md。未进行实物打样。
